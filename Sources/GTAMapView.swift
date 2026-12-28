@@ -9,6 +9,7 @@ struct GTAMapView: UIViewRepresentable {
     var destination: CLLocationCoordinate2D?
     @Binding var isFollowingUser: Bool
     var is3DMode: Bool
+    var isRadarMode: Bool
     var onLongPress: (CLLocationCoordinate2D) -> Void
 
     func makeCoordinator() -> Coordinator {
@@ -19,17 +20,16 @@ struct GTAMapView: UIViewRepresentable {
         let styleURL = Bundle.main.url(forResource: "gta6_style", withExtension: "json")
         let mapView = MLNMapView(frame: .zero, styleURL: styleURL)
         mapView.delegate = context.coordinator
-        mapView.showsUserLocation = true
+        mapView.showsUserLocation = false
         mapView.compassView.isHidden = true
         mapView.logoView.isHidden = true
-        mapView.attributionButton.tintColor = UIColor.white.withAlphaComponent(0.5)
-        mapView.tintColor = UIColor(red: 0.0, green: 0.96, blue: 1.0, alpha: 1.0) // Neon cyan user puck
+        mapView.attributionButton.tintColor = UIColor.white.withAlphaComponent(0.45)
 
-        // Default center until GPS locks
+        // Default to Bristol until GPS locks
         let initialCamera = MLNMapCamera(
             lookingAtCenter: CLLocationCoordinate2D(latitude: 51.4545, longitude: -2.5879),
-            altitude: 1200,
-            pitch: 55,
+            altitude: 900,
+            pitch: 58,
             heading: 0
         )
         mapView.setCamera(initialCamera, animated: false)
@@ -38,7 +38,7 @@ struct GTAMapView: UIViewRepresentable {
             target: context.coordinator,
             action: #selector(Coordinator.handleLongPress(_:))
         )
-        longPress.minimumPressDuration = 0.5
+        longPress.minimumPressDuration = 0.45
         mapView.addGestureRecognizer(longPress)
 
         return mapView
@@ -46,24 +46,28 @@ struct GTAMapView: UIViewRepresentable {
 
     func updateUIView(_ mapView: MLNMapView, context: Context) {
         context.coordinator.parent = self
+        mapView.showsUserLocation = !isFollowingUser
 
-        // Update route line if style is loaded
         if let style = mapView.style {
             context.coordinator.updateRoute(on: style, coordinates: routeCoordinates)
         }
 
-        // Update destination pin
         context.coordinator.updateDestinationPin(on: mapView, destination: destination)
 
-        // Follow user camera
+        // Shift camera center down so the player arrow sits near the lower-center like GTA radar
+        let topInset: CGFloat = isFollowingUser ? (isRadarMode ? 110 : 190) : 0
+        if mapView.contentInset.top != topInset {
+            mapView.contentInset = UIEdgeInsets(top: topInset, left: 0, bottom: 0, right: 0)
+        }
+
         if isFollowingUser, let loc = userLocation {
             let camera = MLNMapCamera(
                 lookingAtCenter: loc.coordinate,
-                altitude: is3DMode ? 320 : 900,
-                pitch: is3DMode ? 58 : 0,
+                altitude: is3DMode ? 280 : 850,
+                pitch: is3DMode ? 60 : 0,
                 heading: is3DMode ? heading : 0
             )
-            mapView.setCamera(camera, withDuration: 0.45, animationTimingFunction: nil)
+            mapView.setCamera(camera, withDuration: 0.4, animationTimingFunction: nil)
         }
     }
 
@@ -93,8 +97,7 @@ struct GTAMapView: UIViewRepresentable {
             guard gesture.state == .began, let mapView = gesture.view as? MLNMapView else { return }
             let point = gesture.location(in: mapView)
             let coordinate = mapView.convert(point, toCoordinateFrom: mapView)
-            let generator = UIImpactFeedbackGenerator(style: .medium)
-            generator.impactOccurred()
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
             parent.onLongPress(coordinate)
         }
 
@@ -113,18 +116,18 @@ struct GTAMapView: UIViewRepresentable {
                 let source = MLNShapeSource(identifier: "route-source", shape: shape, options: nil)
                 style.addSource(source)
 
-                // Outer Vice City neon glow
+                // Soft hot-pink GTA outer glow
                 let glowLayer = MLNLineStyleLayer(identifier: "route-glow", source: source)
-                glowLayer.lineColor = NSExpression(forConstantValue: UIColor(red: 1.0, green: 0.12, blue: 0.62, alpha: 0.45))
-                glowLayer.lineWidth = NSExpression(forConstantValue: 14.0)
+                glowLayer.lineColor = NSExpression(forConstantValue: UIColor(red: 1.0, green: 0.22, blue: 0.65, alpha: 0.42))
+                glowLayer.lineWidth = NSExpression(forConstantValue: 18.0)
                 glowLayer.lineCap = NSExpression(forConstantValue: "round")
                 glowLayer.lineJoin = NSExpression(forConstantValue: "round")
                 style.addLayer(glowLayer)
 
-                // Core bright neon magenta route line
+                // Crisp bright hot-pink core line matching GTA radar
                 let lineLayer = MLNLineStyleLayer(identifier: "route-line", source: source)
-                lineLayer.lineColor = NSExpression(forConstantValue: UIColor(red: 1.0, green: 0.35, blue: 0.85, alpha: 1.0))
-                lineLayer.lineWidth = NSExpression(forConstantValue: 6.0)
+                lineLayer.lineColor = NSExpression(forConstantValue: UIColor(red: 1.0, green: 0.25, blue: 0.68, alpha: 1.0))
+                lineLayer.lineWidth = NSExpression(forConstantValue: 9.0)
                 lineLayer.lineCap = NSExpression(forConstantValue: "round")
                 lineLayer.lineJoin = NSExpression(forConstantValue: "round")
                 style.addLayer(lineLayer)
