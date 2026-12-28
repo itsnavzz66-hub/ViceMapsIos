@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "name": "ViceRide GTA VI",
+  "name": "ViceRide GTA Radar",
   "sources": {
     "openmaptiles": {
       "type": "vector",
@@ -13,7 +13,7 @@
       "id": "background",
       "type": "background",
       "paint": {
-        "background-color": "#121022"
+        "background-color": "#7E7E85"
       }
     },
     {
@@ -23,8 +23,8 @@
       "source-layer": "landcover",
       "filter": ["in", "class", "grass", "wood", "park"],
       "paint": {
-        "fill-color": "#132E2D",
-        "fill-opacity": 0.85
+        "fill-color": "#737A76",
+        "fill-opacity": 0.9
       }
     },
     {
@@ -33,8 +33,8 @@
       "source": "openmaptiles",
       "source-layer": "park",
       "paint": {
-        "fill-color": "#163835",
-        "fill-opacity": 0.85
+        "fill-color": "#707874",
+        "fill-opacity": 0.9
       }
     },
     {
@@ -43,18 +43,7 @@
       "source": "openmaptiles",
       "source-layer": "water",
       "paint": {
-        "fill-color": "#0A3F59"
-      }
-    },
-    {
-      "id": "water-outline",
-      "type": "line",
-      "source": "openmaptiles",
-      "source-layer": "water",
-      "paint": {
-        "line-color": "#1AD1E6",
-        "line-width": 1.2,
-        "line-opacity": 0.6
+        "fill-color": "#5C6875"
       }
     },
     {
@@ -63,8 +52,19 @@
       "source": "openmaptiles",
       "source-layer": "waterway",
       "paint": {
-        "line-color": "#0F5E7E",
+        "line-color": "#5C6875",
         "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 16, 4]
+      }
+    },
+    {
+      "id": "buildings-2d",
+      "type": "fill",
+      "source": "openmaptiles",
+      "source-layer": "building",
+      "minzoom": 13,
+      "paint": {
+        "fill-color": "#6B6B73",
+        "fill-opacity": 0.85
       }
     },
     {
@@ -78,10 +78,10 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#00F5FF",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 16, 4],
+        "line-color": "#9ED4D6",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.2, 16, 3.5],
         "line-dasharray": [2, 1.5],
-        "line-opacity": 0.9
+        "line-opacity": 0.85
       }
     },
     {
@@ -91,7 +91,7 @@
       "source-layer": "transportation",
       "filter": ["all", ["==", "class", "path"], ["!=", "subclass", "cycleway"]],
       "paint": {
-        "line-color": "#384266",
+        "line-color": "#9B9CA3",
         "line-width": ["interpolate", ["linear"], ["zoom"], 13, 0.8, 16, 2],
         "line-dasharray": [2, 2]
       }
@@ -107,8 +107,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#262342",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1, 16, 6]
+        "line-color": "#ACACB3",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.5, 16, 8]
       }
     },
     {
@@ -122,8 +122,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#5C3570",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 16, 12]
+        "line-color": "#8E8F96",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2.5, 16, 14]
       }
     },
     {
@@ -137,8 +137,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#39335E",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.2, 16, 9]
+        "line-color": "#BEBFC5",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 16, 11]
       }
     },
     {
@@ -152,9 +152,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#FF6B8B",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 2, 16, 14],
-        "line-opacity": 0.75
+        "line-color": "#85868E",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 3, 16, 17]
       }
     },
     {
@@ -168,8 +167,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#45376E",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.2, 16, 10]
+        "line-color": "#CBCCD2",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 8, 1.8, 16, 13.5]
       }
     },
     {
@@ -183,9 +182,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#FF9E44",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 2, 16, 16],
-        "line-opacity": 0.85
+        "line-color": "#7D7E87",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 3, 16, 20]
       }
     },
     {
@@ -199,8 +197,8 @@
         "line-join": "round"
       },
       "paint": {
-        "line-color": "#523B78",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.2, 16, 12]
+        "line-color": "#D7D8DE",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 6, 1.8, 16, 16]
       }
     },
     {
@@ -208,12 +206,12 @@
       "type": "fill-extrusion",
       "source": "openmaptiles",
       "source-layer": "building",
-      "minzoom": 13,
+      "minzoom": 14,
       "paint": {
-        "fill-extrusion-color": "#1E1A38",
-        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 10],
+        "fill-extrusion-color": "#6E6F78",
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], 9],
         "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-        "fill-extrusion-opacity": 0.85
+        "fill-extrusion-opacity": 0.65
       }
     },
     {
@@ -221,7 +219,7 @@
       "type": "symbol",
       "source": "openmaptiles",
       "source-layer": "transportation_name",
-      "minzoom": 13,
+      "minzoom": 14,
       "layout": {
         "symbol-placement": "line",
         "text-field": "{name}",
@@ -229,9 +227,9 @@
         "text-size": 11
       },
       "paint": {
-        "text-color": "#D6CEFF",
-        "text-halo-color": "#121022",
-        "text-halo-width": 1.5
+        "text-color": "#FFFFFF",
+        "text-halo-color": "#383840",
+        "text-halo-width": 1.4
       }
     },
     {
@@ -242,13 +240,13 @@
       "layout": {
         "text-field": "{name}",
         "text-font": ["Noto Sans Bold"],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 8, 12, 14, 16],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 15],
         "text-transform": "uppercase"
       },
       "paint": {
-        "text-color": "#FFF5FA",
-        "text-halo-color": "#121022",
-        "text-halo-width": 2
+        "text-color": "#FFFFFF",
+        "text-halo-color": "#2C2C33",
+        "text-halo-width": 1.8
       }
     }
   ]
