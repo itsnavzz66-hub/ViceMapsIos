@@ -46,7 +46,7 @@ struct ContentView: View {
     @StateObject private var locationManager = LocationManager()
     @StateObject private var searchCompleter = SearchCompleter()
     private let routingService = RoutingService()
-    private let speechSynthesizer = AVSpeechSynthesizer()
+    private let soundFX = SoundFXManager.shared
 
     @State private var searchText = ""
     @State private var selectedMode: TransportMode = .bike
@@ -540,6 +540,7 @@ struct ContentView: View {
                 await MainActor.run {
                     self.isLoadingRoute = false
                     self.activeRoute = route
+                    self.soundFX.playWaypointLock()
                     self.currentStepIndex = 0
                     self.lastSpokenStepIndex = -1
                     if let first = route.steps.first {
